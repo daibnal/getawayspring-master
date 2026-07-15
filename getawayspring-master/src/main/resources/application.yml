@@ -27,15 +27,22 @@ spring:
               uri: http://localhost:8081
               predicates:
                 - Path=/api/ecomarket/v1/restocks/**
+            
+            - id: tiendas
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/ecomarket/v1/tiendas,/api/ecomarket/v1/tiendas/**
+              filters:
+                - PrefixPath=/api
 
-            # CATÁLOGO - 8082
+            # CATÁLOGO - 8090
             - id: catalogos
-              uri: http://localhost:8082
+              uri: http://localhost:8090
               predicates:
                 - Path=/api/ecomarket/v1/catalogos/**
 
             - id: categorias
-              uri: http://localhost:8082
+              uri: http://localhost:8090
               predicates:
                 - Path=/api/ecomarket/v1/categorias/**
 
@@ -105,21 +112,31 @@ spring:
             
             # ENVÍOS - 8087
             - id: envios
-              uri: http://localhost:8081
+              uri: http://localhost:8087
               predicates:
-                - Path=/api/v1/envios/**
-
-            # REPORTES / SOPORTE - 8088
+                - Path=/api/v1/envios,/api/v1/envios/**
+            
+            # REPORTES - 8088
             - id: reportes
               uri: http://localhost:8088
               predicates:
-                - Path=/api/v1/reportes/**
+                - Path=/api/v1/reportes,/api/v1/reportes/**
 
             - id: reviews
               uri: http://localhost:8088
               predicates:
-                - Path=/api/v1/reviews/**
+                - Path=/api/v1/reviews,/api/v1/reviews/**
 
+            - id: reclamos
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/v1/reclamos,/api/v1/reclamos/**
+
+            - id: soporte
+              uri: http://localhost:8088
+              predicates:
+                - Path=/api/v1/soporte,/api/v1/soporte/**
+              
 server:
-  port: 8080
+  port: 9000
 
